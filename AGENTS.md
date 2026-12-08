@@ -111,16 +111,27 @@ Context windows: 1M models use `[1m]` suffix (stripped before upstream);
   stays `%APPDATA%\devin\credentials.toml`. `config.json` is the file under
   `~/.config/devin` — don't conflate the two dirs. `test/config.test.js` pins
   both platforms.
-- **Restart the proxy after credential/config changes** — `dclaude`
-  health-checks `:8765` and reuses an already-running proxy, so a stale
-  process keeps the old code/path. Kill it (`pkill -f src/server.js` on
+- **Exact upstream model IDs are volatile** — `deepseek-v4-1-flash-max`
+  disappeared from the live catalog by 2026-12-08 even though the family
+  remained. When a model-not-found/403 appears, compare wrapper pins with
+  `devin models list`. Updating pins requires `npm run update-models`, both
+  wrapper variants, the README/AGENTS ladder, and a proxy restart.
+- **Claude-tier explicit-model remapping is shell-only as of 2026-12-08** —
+  `bin/dclaude` maps `--model claude-<tier>-*` to the configured tier because
+  upstream 403s real Anthropic model IDs. `bin/dclaude.bat` does not yet
+  implement that remap; port it or consciously preserve the divergence when
+  touching the Windows wrapper.
+- **Restart the proxy after credential/config or model-catalog changes** —
+  `dclaude` health-checks `:8765` and reuses an already-running proxy, so a
+  stale process keeps the old code/path. `/v1/models` is cached in process
+  memory after the first fetch. Kill it (`pkill -f src/server.js` on
   macOS/Linux) before re-running.
 - **macOS bash 3.2 + `set -u` rejects empty array expansion** — plain
   `dclaude` (no pass-through args) fails with
-  `PASSED_ARGS[@]: unbound variable`; bash 4.4+ made this legal. Guard with
-  `${PASSED_ARGS[@]+"${PASSED_ARGS[@]}"}`. `bin/dclaude` keeps parity with
-  `bin/dclaude.bat`. On macOS `~/.local/bin/dclaude` is a **symlink** to
-  `bin/dclaude` — edit only the repo file. A stale standalone copy from
+  `REMAPPED_ARGS[@]: unbound variable`; bash 4.4+ made this legal. Guard with
+  `${REMAPPED_ARGS[@]+"${REMAPPED_ARGS[@]}"}`. `bin/dclaude.bat` has no
+  arrays but must keep the same alias ladder. On macOS `~/.local/bin/dclaude`
+  is a **symlink** to `bin/dclaude` — edit only the repo file. A stale standalone copy from
   2026-09-17 shadowed the repo script and reintroduced the crash; it is
   backed up as `~/.local/bin/dclaude.bak-2026-10-24`.
 - **`dclaude` is in the user PATH** (`D:\My Repos\cognition-claude-proxy\bin`)
