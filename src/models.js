@@ -1,5 +1,5 @@
 // Model catalog: live-synced from GetCliModelConfigs (application/proto unary),
-// falling back to a bundled snapshot from 2026-09-14.
+// falling back to a bundled snapshot from 2026-12-08.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -59,7 +59,7 @@ export function parseModelConfigs(buf) {
   return models;
 }
 
-async function fetchModels(apiKey) {
+export async function fetchModels(apiKey) {
   const resp = await fetch(
     `${BASE}/exa.api_server_pb.ApiServerService/GetCliModelConfigs`,
     {

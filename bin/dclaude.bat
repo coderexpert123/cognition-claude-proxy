@@ -9,13 +9,13 @@ REM DO NOT add DCLAUDE-specific items to main/global config
 REM
 REM RISK NOTE: this proxy uses your local Devin CLI credentials
 REM (windsurf_api_key from %%APPDATA%%\devin\credentials.toml) to call the
-REM Devin CLI's inference backend. SWE-2 is free during the current promo.
+REM Devin CLI's inference backend. SWE-2.x models are free at the time of writing (verified 2026-12-08).
 REM
 REM USAGE:
-REM   dclaude            -> DeepSeek/GLM/SWE-2 waterfall (default)
+REM   dclaude            -> DeepSeek/GLM/SWE-2.1 waterfall (default)
 REM   dclaude --free     -> free models only; identical to --swe2 since GLM
 REM                         left the free plan (2026-09-18)
-REM   dclaude --swe2     -> all-SWE-2 (every tier swe-2-max)
+REM   dclaude --swe2     -> all-SWE-2.1 (every tier swe-2-1-max)
 REM   dclaude -p "..."   -> args pass through to claude
 
 SETLOCAL ENABLEDELAYEDEXPANSION
@@ -65,7 +65,7 @@ set "API_TIMEOUT_MS=3000000"
 set "DCLAUDE_SESSION=1"
 
 REM Harness-native model catalog + per-model context windows via --settings.
-REM claude-settings.json is generated from src/models.json (run scripts/gen-settings.js
+REM claude-settings.json is generated from src/models.json (run npm run update-models
 REM after `devin models list` changes). Context handling:
 REM   1M models  -> "[1m]" suffix on row model (stripped before upstream; beats env)
 REM   200K models-> behavesAs "claude-opus-4-6" (catalog 200K; beats env)
@@ -77,24 +77,24 @@ set "SETTINGS_FILE=%CCP_PROXY_DIR%\claude-settings.json"
 REM Model waterfall. Tiers map to Claude Code's fable/opus/sonnet/haiku aliases.
 REM   fable  = planner subagent only (architecture-level planning)
 REM   opus   = main thread (orchestrate, integrate, land) + deep-planner subagent
-REM   sonnet = builder AND verifier subagents (separate dispatches; SWE-2 always at -max)
+REM   sonnet = builder AND verifier subagents (separate dispatches; SWE always at -max)
 REM   haiku  = background (light tasks)
 REM --free/--swe2 (identical since GLM left the free plan 2026-09-18):
-REM all-SWE-2, the only models still on the free tier. All tiers 262K via
+REM all-SWE-2.1, the current free SWE generation. All tiers 262K via
 REM CLAUDE_CODE_MAX_CONTEXT_TOKENS — planner loses the 1M window (no 1M
-REM SWE-2 variant exists).
+REM SWE variant exists).
 if "%SWE2_MODE%"=="1" (
-    set "ANTHROPIC_DEFAULT_FABLE_MODEL=swe-2-max"
-    set "ANTHROPIC_DEFAULT_OPUS_MODEL=swe-2-max"
-    set "ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-max"
-    set "ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-max"
-    set "WATERFALL_NAME=All SWE-2-Max (every tier swe-2-max)"
+    set "ANTHROPIC_DEFAULT_FABLE_MODEL=swe-2-1-max"
+    set "ANTHROPIC_DEFAULT_OPUS_MODEL=swe-2-1-max"
+    set "ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-1-max"
+    set "ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-1-max"
+    set "WATERFALL_NAME=All SWE-2.1-Max (every tier swe-2-1-max)"
 ) else (
-    set "ANTHROPIC_DEFAULT_FABLE_MODEL=deepseek-v4-1-flash-max[1m]"
-    set "ANTHROPIC_DEFAULT_OPUS_MODEL=glm-5-2"
-    set "ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-max"
-    set "ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-max"
-    set "WATERFALL_NAME=planner DeepSeek-V4.1-Flash-Max / main GLM-5.2 / exec+verify+bg SWE-2-Max"
+    set "ANTHROPIC_DEFAULT_FABLE_MODEL=deepseek-v4-1-flash-1017-max[1m]"
+    set "ANTHROPIC_DEFAULT_OPUS_MODEL=glm-5-3-high[1m]"
+    set "ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-1-max"
+    set "ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-1-max"
+    set "WATERFALL_NAME=planner DeepSeek-V4.1-Flash-Max / main GLM-5.3-High / exec+verify+bg SWE-2.1-Max"
 )
 set "ANTHROPIC_MODEL=opus"
 

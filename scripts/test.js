@@ -28,9 +28,10 @@ async function main() {
     const body = await res.json();
     const count = body.data?.length ?? 0;
     if (count === 0) throw new Error(`no models returned`);
-    const hasSwe2 = body.data.some(m => m.id?.startsWith("swe-2"));
-    const hasGlm = body.data.some(m => m.id?.startsWith("glm-5"));
-    console.log(`PASS  /v1/models  ->  ${count} models, swe-2:${hasSwe2}, glm-5:${hasGlm}`);
+    const required = ["swe-2-1-high", "swe-2-1-max", "glm-5-3-high", "deepseek-v4-1-flash-1017-max"];
+    const missing = required.filter(id => !body.data.some(m => m.id === id));
+    if (missing.length) throw new Error(`current catalog rows missing: ${missing.join(", ")}`);
+    console.log(`PASS  /v1/models  ->  ${count} models, required waterfall rows present`);
   } catch (e) {
     console.error(`FAIL  /v1/models  ->  ${e.message}`);
     failures++;

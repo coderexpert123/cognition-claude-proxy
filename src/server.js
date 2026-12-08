@@ -16,7 +16,7 @@ import {
 } from "./translate.js";
 
 const PORT = parseInt(process.env.CCP_PORT || "8765", 10);
-const DEFAULT_MODEL = process.env.CCP_DEFAULT_MODEL || "swe-2-high";
+const DEFAULT_MODEL = process.env.CCP_DEFAULT_MODEL || "swe-2-1-high";
 
 let API_KEY = null;
 function apiKey() {

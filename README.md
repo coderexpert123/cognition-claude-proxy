@@ -1,7 +1,7 @@
 # cognition-claude-proxy
 
 A local proxy that lets **Claude Code** (or any Anthropic-API client) use
-**Devin's model catalog** — SWE-2, GLM-5.2, DeepSeek V4.1 Flash, and 200+
+**Devin's model catalog** — SWE-2.1, GLM-5.3, DeepSeek V4.1 Flash, and 200+
 others — as its backend. It translates the Anthropic Messages API to the
 Connect-RPC format that the Devin CLI uses, and translates the streaming
 responses back to Anthropic SSE.
@@ -84,17 +84,18 @@ Then use the wrapper (put `bin\` on PATH or call directly):
 
 ```powershell
 bin\dclaude.bat               # launches claude pointed at the proxy
-bin\dclaude.bat --model swe-2 # pick any model from `devin models list`
-bin\dclaude.bat --free        # all-SWE-2; identical to --swe2 since GLM left the free plan
+bin\dclaude.bat --model swe-2-1 # pick any model from `devin models list`
+bin\dclaude.bat --free        # all-SWE-2.1; identical to --swe2 since GLM left the free plan
 ```
 
 On macOS/Linux, `bin/dclaude` takes the same flags.
 
 Env knobs: `CCP_PORT` (default 8765), `CCP_API_KEY` (override credential),
-`CCP_CREDENTIALS` (override credentials.toml path), `CCP_UPSTREAM`
-(override backend URL), `CCP_DEFAULT_MODEL` (default `swe-2-high`),
-`CCP_DEBUG` (log requests + dump bodies to `%TEMP%\ccp-*.json`),
-`CCP_DEBUG_SSE` (dump emitted SSE to `%TEMP%\ccp-*.log`).
+and `CCP_CREDENTIALS` (override credentials.toml path). Advanced knobs:
+`CCP_UPSTREAM` (override backend URL), `CCP_DEFAULT_MODEL` (default
+`swe-2-1-high`), `CCP_DEBUG` (log requests + dump bodies to
+`%TEMP%\ccp-*.json`), and `CCP_DEBUG_SSE` (dump emitted SSE to
+`%TEMP%\ccp-*.log`).
 
 ## Model waterfall
 
@@ -102,13 +103,13 @@ Env knobs: `CCP_PORT` (default 8765), `CCP_API_KEY` (override credential),
 
 | Tier | Alias | Model | Effort | Context |
 |------|-------|-------|--------|---------|
-| Plan (planner subagent) | fable | `deepseek-v4-1-flash-max[1m]` | max | 1M |
-| Orchestrate + deep-plan (main thread) | opus | `glm-5-2` | high | 200K |
-| Execute + verify (separate subagents) | sonnet | `swe-2-max` | max | 262K |
-| Background | haiku | `swe-2-max` | max | 262K |
+| Plan (planner subagent) | fable | `deepseek-v4-1-flash-1017-max[1m]` | max | 1M effective |
+| Orchestrate + deep-plan (main thread) | opus | `glm-5-3-high[1m]` | high | 1M effective |
+| Execute + verify (separate subagents) | sonnet | `swe-2-1-max` | max | 262K |
+| Background | haiku | `swe-2-1-max` | max | 262K |
 
 `--free` / `--swe2` (identical since GLM left the free plan 2026-09-18):
-all-SWE-2 — every tier `swe-2-max`; planner drops to 262K (no 1M SWE-2
+all-SWE-2.1 — every tier `swe-2-1-max`; planner drops to 262K (no 1M SWE
 variant exists).
 
 ## Models & context windows
@@ -116,13 +117,14 @@ variant exists).
 `GET /v1/models` live-syncs from the upstream model catalog — the same call
 `devin models list` uses — returning every available model with its
 `context_window` and `max_output_tokens`. If the fetch fails it falls back to
-a bundled snapshot (`src/models.json`, 398 entries).
+a bundled snapshot (`src/models.json`).
 
 Claude Code decides context accounting client-side. The proxy configures
 per-model context windows via a `claude-settings.json` file (passed through
 `--settings`) containing `modelPicker` rows with `[1m]` suffixes for 1M-context
 models and `behavesAs` entries for 200K models. Run
-`node scripts/gen-settings.js` to regenerate it from `src/models.json`.
+`npm run update-models` to refresh the snapshot from the live catalog and
+regenerate `claude-settings.json`.
 
 ## Status
 
@@ -171,10 +173,9 @@ has been run; the file is `%APPDATA%\devin\credentials.toml` on Windows and
 `~/.local/share/devin/credentials.toml`) on macOS/Linux. Or set
 `CCP_API_KEY` directly.
 
-**Model not found / wrong context window** — Run `node scripts/gen-settings.js`
-to regenerate `claude-settings.json` from the latest `src/models.json` snapshot.
-To refresh the snapshot, fetch a live `GetCliModelConfigs` response and
-decode it (see `src/models.js` for the field mapping).
+**Model not found / wrong context window** — Run `npm run update-models`
+to refresh `src/models.json` from the live catalog and regenerate
+`claude-settings.json`.
 
 **Proxy port already in use** — Set `CCP_PORT=8766` (or any free port) before
 starting the proxy. If using `dclaude.bat`, set it in the environment before

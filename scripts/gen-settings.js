@@ -26,8 +26,8 @@ function rowFor(m) {
   return r;
 }
 
-// Curated ordering: SWE-2 first (free promo), then GLM, DeepSeek, then rest by family.
-const priority = ["swe-2", "glm-5.2", "deepseek-v4-1-flash", "deepseek-v4-flash", "deepseek-v4-pro"];
+// Curated ordering: current free SWE first, then GLM, DeepSeek, then rest by family.
+const priority = ["swe-2-1", "swe-2", "swe-2-flash", "glm-5-3", "glm-5.2", "deepseek-v4-1-flash-1017", "deepseek-v4-flash", "deepseek-v4-pro"];
 function rank(m) {
   const i = priority.findIndex((p) => (m.family ?? "").startsWith(p));
   return i === -1 ? 99 : i;

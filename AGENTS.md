@@ -3,9 +3,9 @@
 ## What this is
 
 A zero-dependency Node.js proxy that bridges the Anthropic Messages API to
-the Devin CLI's Connect-RPC inference backend, so Claude Code (or any
-Anthropic-compatible harness) can use Devin's model catalog — SWE-2,
-GLM-5.2, DeepSeek V4.1 Flash, etc. — as its backend.
+the Devin CLI's Connect-RPC inference backend. Claude Code (or any
+Anthropic-compatible harness) can use Devin's model catalog — SWE-2.1,
+GLM-5.3, DeepSeek V4.1 Flash, etc. — as its backend.
 
 ## Repo state
 
@@ -14,8 +14,8 @@ One branch: **`main`**, published. There is no `master` (verified
 commit goes to `main` — keep its history and content free of internal
 process references and private working files.
 
-The public repo is at `https://github.com/coderexpert123/cognition-claude-proxy`
-(tagged `v0.1.0`, MIT licensed). On macOS, pushes authenticate as
+The public repo is `https://github.com/coderexpert123/cognition-claude-proxy`,
+MIT licensed. On macOS, pushes authenticate as
 `hrishikesh-agentpug` — a write collaborator since 2026-10-24 (invites are
 accepted via `gh api -X PATCH /user/repository_invitations/<id>`); the
 `coderexpert123` creds live on the Windows machine.
@@ -35,8 +35,8 @@ accepted via `gh api -X PATCH /user/repository_invitations/<id>`); the
 ## Brain files
 
 - `src/codeium.js` — consult when debugging upstream request/response issues
-- `src/models.json` — consult when model catalog changes; regenerate via
-  live `GetCliModelConfigs` response
+- `src/models.json` — consult when model catalog changes; refresh via
+  `npm run update-models`
 - `claude-settings.json` — generated, do not hand-edit; run
   `node scripts/gen-settings.js` after `models.json` updates
 
@@ -55,18 +55,18 @@ PATH="/tmp/dclaude-test:$PATH" bin/dclaude -p "two  spaces" --free
 ```
 
 The first case is the one that regresses: bash 3.2 + `set -u` aborts on an
-empty `"${PASSED_ARGS[@]}"`. Both runs must exit 0, and the quoted prompt
+empty `"${REMAPPED_ARGS[@]}"`. Both runs must exit 0, and the quoted prompt
 must arrive as one argv element.
 
-## Model waterfall (pinned 2026-09-16)
+## Model waterfall (updated 2026-12-08)
 
-- fable/planner → `deepseek-v4-1-flash-max[1m]` (paid, 1M, max thinking;
+- fable/planner → `deepseek-v4-1-flash-1017-max[1m]` (paid, 1M effective, max thinking;
   architecture-level planning subagent only)
-- opus/main thread + deep-plan → `glm-5-2` (paid, 200K)
-- sonnet/execute + verify → `swe-2-max` (free, 262K, max effort; builder and
+- opus/main thread + deep-plan → `glm-5-3-high[1m]` (paid, 1M effective)
+- sonnet/execute + verify → `swe-2-1-max` (free, 262K, max effort; builder and
   verifier run as separate dispatches)
-- haiku/background → `swe-2-max` (free, 262K)
-- `dclaude --free` = `dclaude --swe2` → all tiers `swe-2-max`, planner drops
+- haiku/background → `swe-2-1-max` (free, 262K)
+- `dclaude --free` = `dclaude --swe2` → all tiers `swe-2-1-max`, planner drops
   to 262K. Identical since GLM left the free plan (2026-09-18).
 
 Effort is baked into the model variant (`-max`=xhigh, `-high`=high,
@@ -78,10 +78,10 @@ Effort is baked into the model variant (`-max`=xhigh, `-high`=high,
 headless `devin -p` subprocess via `exec` (background, `timeout: 0`),
 monitored with `get_output(shell_id)` until exit. Run from the repo root:
 
-- **planner:** `devin -p "<task>" --model deepseek-v4-1-flash-max --permission-mode auto --respect-workspace-trust false`
-- **deep-planner:** `devin -p "<task>" --model glm-5-2 --permission-mode auto --respect-workspace-trust false`
-- **builder:** `devin -p "<task>" --model swe-2-max --permission-mode accept-edits --respect-workspace-trust false`
-- **verifier:** `devin -p "<task>" --model swe-2-max --permission-mode auto --respect-workspace-trust false`
+- **planner:** `devin -p "<task>" --model deepseek-v4-1-flash-1017-max --permission-mode auto --respect-workspace-trust false`
+- **deep-planner:** `devin -p "<task>" --model glm-5-3-high --permission-mode auto --respect-workspace-trust false`
+- **builder:** `devin -p "<task>" --model swe-2-1-max --permission-mode accept-edits --respect-workspace-trust false`
+- **verifier:** `devin -p "<task>" --model swe-2-1-max --permission-mode auto --respect-workspace-trust false`
   — a separate dispatch, never a continuation of the builder's session
 
 Handoff is file-based: planner writes `plan.md`, deep-planner writes
@@ -104,7 +104,7 @@ Context windows: 1M models use `[1m]` suffix (stripped before upstream);
 - **Cloud MCP connectors are disabled** when `ANTHROPIC_AUTH_TOKEN` is set
   (local proxy auth overrides claude.ai login). Local/stdio MCPs work fine.
 - **The proxy uses local Devin CLI credentials** to authenticate. Free models
-  (SWE-2) are the safest targets.
+  (SWE-2.x) are the safest targets.
 - **Credentials live in the XDG DATA dir on macOS/Linux, not `~/.config`** —
   Devin CLI follows XDG on every Unix (macOS included): `$XDG_DATA_HOME/devin/
   credentials.toml`, else `~/.local/share/devin/credentials.toml`. Windows
@@ -144,14 +144,15 @@ Context windows: 1M models use `[1m]` suffix (stripped before upstream);
   cleaned on resume. Deterministic so tool_use/tool_result pairs stay
   matched. Fixed after `400 messages.N.content.N.tool_use.id` on resume.
 - **Upstream can transiently fail valid requests** (`invalid_argument`,
-  `internal`). The proxy normalizes requests (`normalizeChisel` merges
-  consecutive assistant messages and stubs orphaned tool_results — the
-  orphan check is per-id (`!pending.has(toolCallId)`), not pending-set
-  emptiness: a result can be orphaned while other calls are still pending
-  (its call was dropped when an assistant msg held only unsupported
-  blocks)), clamps
-  out-of-range sampling params, and retries upstream calls before the SSE
-  response commits (`withRetries`, `CCP_MAX_ATTEMPTS`, default 8) — for
-  streams the gate is the first content event, not the first frame, since
-  errors can arrive after a leading metadata frame. Exhausted flaky failures
-  surface as HTTP 500 so retrying clients get a second pass.
+  `internal`). The proxy normalizes requests before retrying them.
+  `normalizeChisel` merges consecutive assistant messages and stubs orphaned
+  tool_results. The orphan check is per-id (`!pending.has(toolCallId)`), not
+  pending-set emptiness: a result can be orphaned while other calls are still
+  pending. Its call may have been dropped when an assistant message held only
+  unsupported blocks.
+- **Retry behavior** — the proxy clamps out-of-range sampling params and
+  retries upstream calls before the SSE response commits (`withRetries`,
+  `CCP_MAX_ATTEMPTS`, default 8). For streams the gate is the first content
+  event, not the first frame, since errors can arrive after a leading
+  metadata frame. Exhausted flaky failures surface as HTTP 500 so retrying
+  clients get a second pass.

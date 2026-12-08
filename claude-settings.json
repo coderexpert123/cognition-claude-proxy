@@ -2,8 +2,103 @@
   "modelPicker": {
     "options": [
       {
+        "model": "swe-2-1",
+        "label": "SWE-2.1",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-1-high",
+        "label": "SWE-2.1 High",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-1-high-lightning",
+        "label": "SWE-2.1 Ultrafast High",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-1-lightning",
+        "label": "SWE-2.1 Ultrafast",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-1-low",
+        "label": "SWE-2.1 Low",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-1-low-lightning",
+        "label": "SWE-2.1 Ultrafast Low",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-1-max",
+        "label": "SWE-2.1 Max",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-1-max-lightning",
+        "label": "SWE-2.1 Ultrafast Max",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-1-medium",
+        "label": "SWE-2.1 Medium",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-1-medium-lightning",
+        "label": "SWE-2.1 Ultrafast Medium",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-1-xhigh",
+        "label": "SWE-2.1 XHigh",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-1-xhigh-lightning",
+        "label": "SWE-2.1 Ultrafast XHigh",
+        "description": "262K ctx · swe-2-1"
+      },
+      {
+        "model": "swe-2-flash-high",
+        "label": "SWE-2 Flash High",
+        "description": "262K ctx · swe-2-flash"
+      },
+      {
+        "model": "swe-2-flash-high-lightning",
+        "label": "SWE-2 Flash High Ultrafast",
+        "description": "262K ctx · swe-2-flash"
+      },
+      {
+        "model": "swe-2-flash-max",
+        "label": "SWE-2 Flash Max",
+        "description": "262K ctx · swe-2-flash"
+      },
+      {
+        "model": "swe-2-flash-max-lightning",
+        "label": "SWE-2 Flash Max Ultrafast",
+        "description": "262K ctx · swe-2-flash"
+      },
+      {
+        "model": "swe-2-flash-medium",
+        "label": "SWE-2 Flash Medium",
+        "description": "262K ctx · swe-2-flash"
+      },
+      {
+        "model": "swe-2-flash-medium-lightning",
+        "label": "SWE-2 Flash Medium Ultrafast",
+        "description": "262K ctx · swe-2-flash"
+      },
+      {
         "model": "swe-2-high",
         "label": "SWE-2 High",
+        "description": "262K ctx · swe-2"
+      },
+      {
+        "model": "swe-2-high-lightning",
+        "label": "SWE-2 High Ultrafast",
         "description": "262K ctx · swe-2"
       },
       {
@@ -12,9 +107,49 @@
         "description": "262K ctx · swe-2"
       },
       {
+        "model": "swe-2-max-lightning",
+        "label": "SWE-2 Max Ultrafast",
+        "description": "262K ctx · swe-2"
+      },
+      {
         "model": "swe-2-medium",
         "label": "SWE-2 Medium",
         "description": "262K ctx · swe-2"
+      },
+      {
+        "model": "swe-2-medium-lightning",
+        "label": "SWE-2 Medium Ultrafast",
+        "description": "262K ctx · swe-2"
+      },
+      {
+        "model": "glm-5-3-flash-high[1m]",
+        "label": "GLM-5.3 Flash High",
+        "description": "1000K ctx · glm-5-3-flash"
+      },
+      {
+        "model": "glm-5-3-flash-low[1m]",
+        "label": "GLM-5.3 Flash Low",
+        "description": "1000K ctx · glm-5-3-flash"
+      },
+      {
+        "model": "glm-5-3-flash-max[1m]",
+        "label": "GLM-5.3 Flash Max",
+        "description": "1000K ctx · glm-5-3-flash"
+      },
+      {
+        "model": "glm-5-3-high[1m]",
+        "label": "GLM-5.3 High",
+        "description": "1049K ctx · glm-5-3"
+      },
+      {
+        "model": "glm-5-3-low[1m]",
+        "label": "GLM-5.3 Low",
+        "description": "1049K ctx · glm-5-3"
+      },
+      {
+        "model": "glm-5-3-max[1m]",
+        "label": "GLM-5.3 Max",
+        "description": "1049K ctx · glm-5-3"
       },
       {
         "model": "glm-5-2",
@@ -50,14 +185,24 @@
         "description": "1000K ctx · glm-5.2"
       },
       {
-        "model": "deepseek-v4-1-flash-high[1m]",
+        "model": "deepseek-v4-1-flash-1017-high[1m]",
         "label": "DeepSeek V4.1 Flash High",
-        "description": "1049K ctx · deepseek-v4-1-flash"
+        "description": "1049K ctx · deepseek-v4-1-flash-1017"
       },
       {
-        "model": "deepseek-v4-1-flash-max[1m]",
+        "model": "deepseek-v4-1-flash-1017-low[1m]",
+        "label": "DeepSeek V4.1 Flash Low",
+        "description": "1049K ctx · deepseek-v4-1-flash-1017"
+      },
+      {
+        "model": "deepseek-v4-1-flash-1017-max[1m]",
         "label": "DeepSeek V4.1 Flash Max",
-        "description": "1049K ctx · deepseek-v4-1-flash"
+        "description": "1049K ctx · deepseek-v4-1-flash-1017"
+      },
+      {
+        "model": "deepseek-v4-1-flash-1017-none[1m]",
+        "label": "DeepSeek V4.1 Flash None",
+        "description": "1049K ctx · deepseek-v4-1-flash-1017"
       },
       {
         "model": "deepseek-v4-flash-high[1m]",
@@ -78,12 +223,6 @@
         "model": "deepseek-v4-pro-max[1m]",
         "label": "DeepSeek V4 Pro Max",
         "description": "1049K ctx · deepseek-v4-pro"
-      },
-      {
-        "model": "adaptive",
-        "label": "Adaptive",
-        "description": "0K ctx",
-        "behavesAs": "claude-opus-4-6"
       },
       {
         "model": "claude-5-fable-high[1m]",
@@ -134,6 +273,81 @@
         "model": "claude-fable-5-1-xhigh[1m]",
         "label": "Claude Fable 5.1 XHigh",
         "description": "1000K ctx · claude-fable-5-1"
+      },
+      {
+        "model": "claude-fable-5-2-high[1m]",
+        "label": "Claude Fable 5.2 High",
+        "description": "1000K ctx · claude-fable-5-2"
+      },
+      {
+        "model": "claude-fable-5-2-high-fast[1m]",
+        "label": "Claude Fable 5.2 High Fast",
+        "description": "1000K ctx · claude-fable-5-2"
+      },
+      {
+        "model": "claude-fable-5-2-low[1m]",
+        "label": "Claude Fable 5.2 Low",
+        "description": "1000K ctx · claude-fable-5-2"
+      },
+      {
+        "model": "claude-fable-5-2-low-fast[1m]",
+        "label": "Claude Fable 5.2 Low Fast",
+        "description": "1000K ctx · claude-fable-5-2"
+      },
+      {
+        "model": "claude-fable-5-2-max[1m]",
+        "label": "Claude Fable 5.2 Max",
+        "description": "1000K ctx · claude-fable-5-2"
+      },
+      {
+        "model": "claude-fable-5-2-max-fast[1m]",
+        "label": "Claude Fable 5.2 Max Fast",
+        "description": "1000K ctx · claude-fable-5-2"
+      },
+      {
+        "model": "claude-fable-5-2-medium[1m]",
+        "label": "Claude Fable 5.2 Medium",
+        "description": "1000K ctx · claude-fable-5-2"
+      },
+      {
+        "model": "claude-fable-5-2-medium-fast[1m]",
+        "label": "Claude Fable 5.2 Medium Fast",
+        "description": "1000K ctx · claude-fable-5-2"
+      },
+      {
+        "model": "claude-fable-5-2-xhigh[1m]",
+        "label": "Claude Fable 5.2 XHigh",
+        "description": "1000K ctx · claude-fable-5-2"
+      },
+      {
+        "model": "claude-fable-5-2-xhigh-fast[1m]",
+        "label": "Claude Fable 5.2 XHigh Fast",
+        "description": "1000K ctx · claude-fable-5-2"
+      },
+      {
+        "model": "claude-haiku-5-5-high[1m]",
+        "label": "Claude Haiku 5.5 High",
+        "description": "1000K ctx · claude-haiku-5-5"
+      },
+      {
+        "model": "claude-haiku-5-5-low[1m]",
+        "label": "Claude Haiku 5.5 Low",
+        "description": "1000K ctx · claude-haiku-5-5"
+      },
+      {
+        "model": "claude-haiku-5-5-max[1m]",
+        "label": "Claude Haiku 5.5 Max",
+        "description": "1000K ctx · claude-haiku-5-5"
+      },
+      {
+        "model": "claude-haiku-5-5-medium[1m]",
+        "label": "Claude Haiku 5.5 Medium",
+        "description": "1000K ctx · claude-haiku-5-5"
+      },
+      {
+        "model": "claude-haiku-5-5-xhigh[1m]",
+        "label": "Claude Haiku 5.5 XHigh",
+        "description": "1000K ctx · claude-haiku-5-5"
       },
       {
         "model": "claude-opus-4-6",
@@ -188,18 +402,8 @@
         "description": "1000K ctx · claude-opus-4.8"
       },
       {
-        "model": "claude-opus-4-8-high-fast[1m]",
-        "label": "Claude Opus 4.8 High Fast",
-        "description": "1000K ctx · claude-opus-4.8"
-      },
-      {
         "model": "claude-opus-4-8-low[1m]",
         "label": "Claude Opus 4.8 Low",
-        "description": "1000K ctx · claude-opus-4.8"
-      },
-      {
-        "model": "claude-opus-4-8-low-fast[1m]",
-        "label": "Claude Opus 4.8 Low Fast",
         "description": "1000K ctx · claude-opus-4.8"
       },
       {
@@ -208,18 +412,8 @@
         "description": "1000K ctx · claude-opus-4.8"
       },
       {
-        "model": "claude-opus-4-8-max-fast[1m]",
-        "label": "Claude Opus 4.8 Max Fast",
-        "description": "1000K ctx · claude-opus-4.8"
-      },
-      {
         "model": "claude-opus-4-8-medium[1m]",
         "label": "Claude Opus 4.8 Medium",
-        "description": "1000K ctx · claude-opus-4.8"
-      },
-      {
-        "model": "claude-opus-4-8-medium-fast[1m]",
-        "label": "Claude Opus 4.8 Medium Fast",
         "description": "1000K ctx · claude-opus-4.8"
       },
       {
@@ -228,9 +422,54 @@
         "description": "1000K ctx · claude-opus-4.8"
       },
       {
-        "model": "claude-opus-4-8-xhigh-fast[1m]",
-        "label": "Claude Opus 4.8 XHigh Fast",
-        "description": "1000K ctx · claude-opus-4.8"
+        "model": "claude-opus-5-5-high[1m]",
+        "label": "Claude Opus 5.5 High",
+        "description": "1000K ctx · claude-opus-5-5"
+      },
+      {
+        "model": "claude-opus-5-5-high-fast[1m]",
+        "label": "Claude Opus 5.5 High Fast",
+        "description": "1000K ctx · claude-opus-5-5"
+      },
+      {
+        "model": "claude-opus-5-5-low[1m]",
+        "label": "Claude Opus 5.5 Low",
+        "description": "1000K ctx · claude-opus-5-5"
+      },
+      {
+        "model": "claude-opus-5-5-low-fast[1m]",
+        "label": "Claude Opus 5.5 Low Fast",
+        "description": "1000K ctx · claude-opus-5-5"
+      },
+      {
+        "model": "claude-opus-5-5-max[1m]",
+        "label": "Claude Opus 5.5 Max",
+        "description": "1000K ctx · claude-opus-5-5"
+      },
+      {
+        "model": "claude-opus-5-5-max-fast[1m]",
+        "label": "Claude Opus 5.5 Max Fast",
+        "description": "1000K ctx · claude-opus-5-5"
+      },
+      {
+        "model": "claude-opus-5-5-medium[1m]",
+        "label": "Claude Opus 5.5 Medium",
+        "description": "1000K ctx · claude-opus-5-5"
+      },
+      {
+        "model": "claude-opus-5-5-medium-fast[1m]",
+        "label": "Claude Opus 5.5 Medium Fast",
+        "description": "1000K ctx · claude-opus-5-5"
+      },
+      {
+        "model": "claude-opus-5-5-xhigh[1m]",
+        "label": "Claude Opus 5.5 XHigh",
+        "description": "1000K ctx · claude-opus-5-5"
+      },
+      {
+        "model": "claude-opus-5-5-xhigh-fast[1m]",
+        "label": "Claude Opus 5.5 XHigh Fast",
+        "description": "1000K ctx · claude-opus-5-5"
       },
       {
         "model": "claude-opus-5-high[1m]",
@@ -305,6 +544,31 @@
         "description": "1000K ctx · claude-sonnet-4.6"
       },
       {
+        "model": "claude-sonnet-5-5-high[1m]",
+        "label": "Claude Sonnet 5.5 High",
+        "description": "1000K ctx · claude-sonnet-5-5"
+      },
+      {
+        "model": "claude-sonnet-5-5-low[1m]",
+        "label": "Claude Sonnet 5.5 Low",
+        "description": "1000K ctx · claude-sonnet-5-5"
+      },
+      {
+        "model": "claude-sonnet-5-5-max[1m]",
+        "label": "Claude Sonnet 5.5 Max",
+        "description": "1000K ctx · claude-sonnet-5-5"
+      },
+      {
+        "model": "claude-sonnet-5-5-medium[1m]",
+        "label": "Claude Sonnet 5.5 Medium",
+        "description": "1000K ctx · claude-sonnet-5-5"
+      },
+      {
+        "model": "claude-sonnet-5-5-xhigh[1m]",
+        "label": "Claude Sonnet 5.5 XHigh",
+        "description": "1000K ctx · claude-sonnet-5-5"
+      },
+      {
         "model": "claude-sonnet-5-high[1m]",
         "label": "Claude Sonnet 5 High",
         "description": "1000K ctx · claude-sonnet-5"
@@ -330,930 +594,29 @@
         "description": "1000K ctx · claude-sonnet-5"
       },
       {
-        "model": "fusion[1m]",
-        "label": "Fusion",
-        "description": "1000K ctx"
+        "model": "ergo-1-0-high[1m]",
+        "label": "Ergo 1.0 High",
+        "description": "1000K ctx · ergo-1-0"
       },
       {
-        "model": "fusion-claude-fable-5-1-high-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (Claude Fable 5.1 High + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
+        "model": "ergo-1-0-low[1m]",
+        "label": "Ergo 1.0 Low",
+        "description": "1000K ctx · ergo-1-0"
       },
       {
-        "model": "fusion-claude-fable-5-1-high-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (Claude Fable 5.1 High + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
+        "model": "ergo-1-0-max[1m]",
+        "label": "Ergo 1.0 Max",
+        "description": "1000K ctx · ergo-1-0"
       },
       {
-        "model": "fusion-claude-fable-5-1-high-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Fable 5.1 High + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
+        "model": "ergo-1-0-medium[1m]",
+        "label": "Ergo 1.0 Medium",
+        "description": "1000K ctx · ergo-1-0"
       },
       {
-        "model": "fusion-claude-fable-5-1-high-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 High + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-high-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 High + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-high-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 High + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-high-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Fable 5.1 High + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-low-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (Claude Fable 5.1 Low + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-low-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (Claude Fable 5.1 Low + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-low-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Fable 5.1 Low + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-low-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 Low + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-low-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 Low + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-low-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 Low + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-low-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Fable 5.1 Low + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-max-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (Claude Fable 5.1 Max + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-max-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (Claude Fable 5.1 Max + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-max-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Fable 5.1 Max + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-max-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 Max + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-max-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 Max + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-max-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 Max + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-max-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Fable 5.1 Max + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-medium-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (Claude Fable 5.1 Medium + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-medium-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (Claude Fable 5.1 Medium + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-medium-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Fable 5.1 Medium + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-medium-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 Medium + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-medium-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 Medium + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-medium-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 Medium + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-medium-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Fable 5.1 Medium + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-xhigh-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (Claude Fable 5.1 XHigh + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-xhigh-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (Claude Fable 5.1 XHigh + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-xhigh-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Fable 5.1 XHigh + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-xhigh-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 XHigh + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-xhigh-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 XHigh + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-xhigh-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Fable 5.1 XHigh + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-fable-5-1-xhigh-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Fable 5.1 XHigh + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-high-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Opus 5 High Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-high-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (Claude Opus 5 High Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-high-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (Claude Opus 5 High Fast + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-high-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Opus 5 High Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-high-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Opus 5 High Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-high-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Opus 5 High + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-high-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (Claude Opus 5 High + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-high-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (Claude Opus 5 High + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-high-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Opus 5 High + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-high-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Opus 5 High + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-low-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Opus 5 Low Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-low-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (Claude Opus 5 Low Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-low-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (Claude Opus 5 Low Fast + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-low-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Opus 5 Low Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-low-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Opus 5 Low Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-low-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Opus 5 Low + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-low-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (Claude Opus 5 Low + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-low-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (Claude Opus 5 Low + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-low-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Opus 5 Low + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-low-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Opus 5 Low + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-max-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Opus 5 Max Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-max-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (Claude Opus 5 Max Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-max-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (Claude Opus 5 Max Fast + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-max-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Opus 5 Max Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-max-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Opus 5 Max Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-max-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Opus 5 Max + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-max-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (Claude Opus 5 Max + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-max-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (Claude Opus 5 Max + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-max-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Opus 5 Max + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-max-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Opus 5 Max + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-medium-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Opus 5 Medium Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-medium-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (Claude Opus 5 Medium Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-medium-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (Claude Opus 5 Medium Fast + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-medium-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Opus 5 Medium Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-medium-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Opus 5 Medium Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-medium-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Opus 5 Medium + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-medium-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (Claude Opus 5 Medium + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-medium-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (Claude Opus 5 Medium + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-medium-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Opus 5 Medium + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-medium-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Opus 5 Medium + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-xhigh-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Opus 5 XHigh Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-xhigh-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (Claude Opus 5 XHigh Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-xhigh-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (Claude Opus 5 XHigh Fast + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-xhigh-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Opus 5 XHigh Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-xhigh-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Opus 5 XHigh Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-xhigh-sidekick-glm-5-2[1m]",
-        "label": "Fusion (Claude Opus 5 XHigh + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-xhigh-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (Claude Opus 5 XHigh + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-xhigh-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (Claude Opus 5 XHigh + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-xhigh-sidekick-swe-2-high[1m]",
-        "label": "Fusion (Claude Opus 5 XHigh + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-claude-opus-5-xhigh-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (Claude Opus 5 XHigh + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-high-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-5.6 Sol High Thinking Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-high-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (GPT-5.6 Sol High Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-high-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol High Thinking Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-high-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-5.6 Sol High Thinking Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-high-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-5.6 Sol High Thinking + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-high-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol High Thinking + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-high-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol High Thinking + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-high-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-5.6 Sol High Thinking + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-low-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-5.6 Sol Low Thinking Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-low-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (GPT-5.6 Sol Low Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-low-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol Low Thinking Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-low-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-5.6 Sol Low Thinking Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-low-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-5.6 Sol Low Thinking + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-low-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol Low Thinking + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-low-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol Low Thinking + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-low-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-5.6 Sol Low Thinking + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-max-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-5.6 Sol Max Thinking Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-max-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (GPT-5.6 Sol Max Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-max-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol Max Thinking Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-max-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-5.6 Sol Max Thinking Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-max-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-5.6 Sol Max Thinking + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-max-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol Max Thinking + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-max-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol Max Thinking + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-max-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-5.6 Sol Max Thinking + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-medium-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-5.6 Sol Medium Thinking Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-medium-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (GPT-5.6 Sol Medium Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-medium-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol Medium Thinking Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-medium-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-5.6 Sol Medium Thinking Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-medium-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-5.6 Sol Medium Thinking + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-medium-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol Medium Thinking + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-medium-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol Medium Thinking + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-medium-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-5.6 Sol Medium Thinking + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-xhigh-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-5.6 Sol XHigh Thinking Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-xhigh-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (GPT-5.6 Sol XHigh Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-xhigh-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol XHigh Thinking Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-xhigh-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-5.6 Sol XHigh Thinking Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-xhigh-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-5.6 Sol XHigh Thinking + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-xhigh-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol XHigh Thinking + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-xhigh-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-5.6 Sol XHigh Thinking + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-5-6-sol-xhigh-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-5.6 Sol XHigh Thinking + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-high-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-6 Astra High Thinking Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-high-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (GPT-6 Astra High Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-high-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (GPT-6 Astra High Thinking Fast + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-high-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-6 Astra High Thinking Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-high-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-6 Astra High Thinking Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-high-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-6 Astra High Thinking + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-high-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (GPT-6 Astra High Thinking + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-high-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (GPT-6 Astra High Thinking + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-high-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-6 Astra High Thinking + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-high-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-6 Astra High Thinking + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-low-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-6 Astra Low Thinking Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-low-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (GPT-6 Astra Low Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-low-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (GPT-6 Astra Low Thinking Fast + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-low-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-6 Astra Low Thinking Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-low-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-6 Astra Low Thinking Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-low-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-6 Astra Low Thinking + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-low-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (GPT-6 Astra Low Thinking + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-low-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (GPT-6 Astra Low Thinking + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-low-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-6 Astra Low Thinking + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-low-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-6 Astra Low Thinking + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-max-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-6 Astra Max Thinking Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-max-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (GPT-6 Astra Max Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-max-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (GPT-6 Astra Max Thinking Fast + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-max-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-6 Astra Max Thinking Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-max-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-6 Astra Max Thinking Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-max-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-6 Astra Max Thinking + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-max-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (GPT-6 Astra Max Thinking + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-max-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (GPT-6 Astra Max Thinking + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-max-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-6 Astra Max Thinking + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-max-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-6 Astra Max Thinking + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-medium-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-6 Astra Medium Thinking Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-medium-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (GPT-6 Astra Medium Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-medium-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (GPT-6 Astra Medium Thinking Fast + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-medium-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-6 Astra Medium Thinking Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-medium-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-6 Astra Medium Thinking Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-medium-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-6 Astra Medium Thinking + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-medium-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (GPT-6 Astra Medium Thinking + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-medium-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (GPT-6 Astra Medium Thinking + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-medium-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-6 Astra Medium Thinking + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-medium-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-6 Astra Medium Thinking + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-xhigh-fast-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-6 Astra XHigh Thinking Fast + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-xhigh-fast-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion (GPT-6 Astra XHigh Thinking Fast + GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-xhigh-fast-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion (GPT-6 Astra XHigh Thinking Fast + GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-xhigh-fast-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-6 Astra XHigh Thinking Fast + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-xhigh-fast-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-6 Astra XHigh Thinking Fast + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-xhigh-sidekick-glm-5-2[1m]",
-        "label": "Fusion (GPT-6 Astra XHigh Thinking + GLM-5.2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-xhigh-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion (GPT-6 Astra XHigh Thinking + GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-xhigh-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion (GPT-6 Astra XHigh Thinking + GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-xhigh-sidekick-swe-2-high[1m]",
-        "label": "Fusion (GPT-6 Astra XHigh Thinking + SWE-2 High)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-gpt-6-astra-xhigh-sidekick-swe-2-medium[1m]",
-        "label": "Fusion (GPT-6 Astra XHigh Thinking + SWE-2 Medium)",
-        "description": "1000K ctx · fusion"
-      },
-      {
-        "model": "fusion-sidekick-glm-5-2",
-        "label": "Fusion Sidekick (GLM-5.2 High)",
-        "description": "200K ctx",
-        "behavesAs": "claude-opus-4-6"
-      },
-      {
-        "model": "fusion-sidekick-gpt-5-6-luna-high[1m]",
-        "label": "Fusion Sidekick (GPT-5.6 Luna High Thinking)",
-        "description": "1000K ctx"
-      },
-      {
-        "model": "fusion-sidekick-gpt-5-6-luna-high-priority[1m]",
-        "label": "Fusion Sidekick (GPT-5.6 Luna High Thinking Fast)",
-        "description": "1000K ctx"
-      },
-      {
-        "model": "fusion-sidekick-gpt-5-6-sol-high[1m]",
-        "label": "Fusion Sidekick (GPT-5.6 Sol High Thinking)",
-        "description": "1000K ctx"
-      },
-      {
-        "model": "fusion-sidekick-gpt-5-6-sol-high-priority[1m]",
-        "label": "Fusion Sidekick (GPT-5.6 Sol High Thinking Fast)",
-        "description": "1000K ctx"
-      },
-      {
-        "model": "fusion-sidekick-swe-2-high",
-        "label": "Fusion Sidekick (SWE-2 High)",
-        "description": "262K ctx"
-      },
-      {
-        "model": "fusion-sidekick-swe-2-medium",
-        "label": "Fusion Sidekick (SWE-2 Medium)",
-        "description": "262K ctx"
-      },
-      {
-        "model": "gemini-3-1-pro-high[1m]",
-        "label": "Gemini 3.1 Pro High Thinking",
-        "description": "1049K ctx · gemini-3.1-pro"
-      },
-      {
-        "model": "gemini-3-1-pro-low[1m]",
-        "label": "Gemini 3.1 Pro Low Thinking",
-        "description": "1049K ctx · gemini-3.1-pro"
+        "model": "ergo-1-0-xhigh[1m]",
+        "label": "Ergo 1.0 XHigh",
+        "description": "1000K ctx · ergo-1-0"
       },
       {
         "model": "gemini-3-5-flash-high[1m]",
@@ -1326,74 +689,74 @@
         "description": "1049K ctx · gemini-3-8-flash"
       },
       {
-        "model": "glm-5-3-flash-high[1m]",
-        "label": "GLM-5.3 Flash High",
-        "description": "1000K ctx · glm-5-3-flash"
+        "model": "gemini-4-argon-high[1m]",
+        "label": "Gemini 4 Argon High",
+        "description": "1049K ctx · gemini-4-argon"
       },
       {
-        "model": "glm-5-3-flash-low[1m]",
-        "label": "GLM-5.3 Flash Low",
-        "description": "1000K ctx · glm-5-3-flash"
+        "model": "gemini-4-argon-low[1m]",
+        "label": "Gemini 4 Argon Low",
+        "description": "1049K ctx · gemini-4-argon"
       },
       {
-        "model": "glm-5-3-flash-max[1m]",
-        "label": "GLM-5.3 Flash Max",
-        "description": "1000K ctx · glm-5-3-flash"
+        "model": "gemini-4-argon-medium[1m]",
+        "label": "Gemini 4 Argon Medium",
+        "description": "1049K ctx · gemini-4-argon"
       },
       {
-        "model": "glm-5-3-high[1m]",
-        "label": "GLM-5.3 High",
-        "description": "1049K ctx · glm-5-3"
+        "model": "gemini-4-carbon-high[1m]",
+        "label": "Gemini 4 Carbon High",
+        "description": "1049K ctx · gemini-4-carbon"
       },
       {
-        "model": "glm-5-3-low[1m]",
-        "label": "GLM-5.3 Low",
-        "description": "1049K ctx · glm-5-3"
+        "model": "gemini-4-carbon-low[1m]",
+        "label": "Gemini 4 Carbon Low",
+        "description": "1049K ctx · gemini-4-carbon"
       },
       {
-        "model": "glm-5-3-max[1m]",
-        "label": "GLM-5.3 Max",
-        "description": "1049K ctx · glm-5-3"
+        "model": "gemini-4-carbon-medium[1m]",
+        "label": "Gemini 4 Carbon Medium",
+        "description": "1049K ctx · gemini-4-carbon"
       },
       {
-        "model": "gpt-5-3-codex-high",
-        "label": "GPT-5.3-Codex High",
-        "description": "400K ctx · gpt-5.3-codex"
+        "model": "gemini-4-hydrogen-high[1m]",
+        "label": "Gemini 4 Hydrogen High",
+        "description": "1049K ctx · gemini-4-hydrogen"
       },
       {
-        "model": "gpt-5-3-codex-high-priority",
-        "label": "GPT-5.3-Codex High Fast",
-        "description": "400K ctx · gpt-5.3-codex"
+        "model": "gemini-4-hydrogen-low[1m]",
+        "label": "Gemini 4 Hydrogen Low",
+        "description": "1049K ctx · gemini-4-hydrogen"
       },
       {
-        "model": "gpt-5-3-codex-low",
-        "label": "GPT-5.3-Codex Low",
-        "description": "400K ctx · gpt-5.3-codex"
+        "model": "gemini-4-hydrogen-medium[1m]",
+        "label": "Gemini 4 Hydrogen Medium",
+        "description": "1049K ctx · gemini-4-hydrogen"
       },
       {
-        "model": "gpt-5-3-codex-low-priority",
-        "label": "GPT-5.3-Codex Low Fast",
-        "description": "400K ctx · gpt-5.3-codex"
+        "model": "gemini-4-hydrogen-xhigh[1m]",
+        "label": "Gemini 4 Hydrogen XHigh",
+        "description": "1049K ctx · gemini-4-hydrogen"
       },
       {
-        "model": "gpt-5-3-codex-medium",
-        "label": "GPT-5.3-Codex Medium",
-        "description": "400K ctx · gpt-5.3-codex"
+        "model": "gemini-4-neon-high[1m]",
+        "label": "Gemini 4 Neon High",
+        "description": "1049K ctx · gemini-4-neon"
       },
       {
-        "model": "gpt-5-3-codex-medium-priority",
-        "label": "GPT-5.3-Codex Medium Fast",
-        "description": "400K ctx · gpt-5.3-codex"
+        "model": "gemini-4-neon-low[1m]",
+        "label": "Gemini 4 Neon Low",
+        "description": "1049K ctx · gemini-4-neon"
       },
       {
-        "model": "gpt-5-3-codex-xhigh",
-        "label": "GPT-5.3-Codex X-High",
-        "description": "400K ctx · gpt-5.3-codex"
+        "model": "gemini-4-neon-medium[1m]",
+        "label": "Gemini 4 Neon Medium",
+        "description": "1049K ctx · gemini-4-neon"
       },
       {
-        "model": "gpt-5-3-codex-xhigh-priority",
-        "label": "GPT-5.3-Codex XHigh Fast",
-        "description": "400K ctx · gpt-5.3-codex"
+        "model": "gemini-4-neon-xhigh[1m]",
+        "label": "Gemini 4 Neon XHigh",
+        "description": "1049K ctx · gemini-4-neon"
       },
       {
         "model": "gpt-5-4-high",
@@ -1504,11 +867,6 @@
         "model": "gpt-5-5-none-priority",
         "label": "GPT-5.5 No Thinking Fast",
         "description": "272K ctx · gpt-5.5"
-      },
-      {
-        "model": "gpt-5-5-review",
-        "label": "GPT 5.5 Review",
-        "description": "272K ctx"
       },
       {
         "model": "gpt-5-5-xhigh",
@@ -1701,6 +1059,206 @@
         "description": "1000K ctx · gpt-5.6-terra"
       },
       {
+        "model": "gpt-6-1-sol-high[1m]",
+        "label": "GPT-6.1 Sol High Thinking",
+        "description": "1000K ctx · gpt-6-1-sol"
+      },
+      {
+        "model": "gpt-6-1-sol-high-priority[1m]",
+        "label": "GPT-6.1 Sol High Thinking Fast",
+        "description": "1000K ctx · gpt-6-1-sol"
+      },
+      {
+        "model": "gpt-6-1-sol-low[1m]",
+        "label": "GPT-6.1 Sol Low Thinking",
+        "description": "1000K ctx · gpt-6-1-sol"
+      },
+      {
+        "model": "gpt-6-1-sol-low-priority[1m]",
+        "label": "GPT-6.1 Sol Low Thinking Fast",
+        "description": "1000K ctx · gpt-6-1-sol"
+      },
+      {
+        "model": "gpt-6-1-sol-max[1m]",
+        "label": "GPT-6.1 Sol Max Thinking",
+        "description": "1000K ctx · gpt-6-1-sol"
+      },
+      {
+        "model": "gpt-6-1-sol-max-priority[1m]",
+        "label": "GPT-6.1 Sol Max Thinking Fast",
+        "description": "1000K ctx · gpt-6-1-sol"
+      },
+      {
+        "model": "gpt-6-1-sol-medium[1m]",
+        "label": "GPT-6.1 Sol Medium Thinking",
+        "description": "1000K ctx · gpt-6-1-sol"
+      },
+      {
+        "model": "gpt-6-1-sol-medium-priority[1m]",
+        "label": "GPT-6.1 Sol Medium Thinking Fast",
+        "description": "1000K ctx · gpt-6-1-sol"
+      },
+      {
+        "model": "gpt-6-1-sol-xhigh[1m]",
+        "label": "GPT-6.1 Sol XHigh Thinking",
+        "description": "1000K ctx · gpt-6-1-sol"
+      },
+      {
+        "model": "gpt-6-1-sol-xhigh-priority[1m]",
+        "label": "GPT-6.1 Sol XHigh Thinking Fast",
+        "description": "1000K ctx · gpt-6-1-sol"
+      },
+      {
+        "model": "gpt-6-1-terra-high[1m]",
+        "label": "GPT-6.1 Terra High Thinking",
+        "description": "1000K ctx · gpt-6-1-terra"
+      },
+      {
+        "model": "gpt-6-1-terra-high-priority[1m]",
+        "label": "GPT-6.1 Terra High Thinking Fast",
+        "description": "1000K ctx · gpt-6-1-terra"
+      },
+      {
+        "model": "gpt-6-1-terra-low[1m]",
+        "label": "GPT-6.1 Terra Low Thinking",
+        "description": "1000K ctx · gpt-6-1-terra"
+      },
+      {
+        "model": "gpt-6-1-terra-low-priority[1m]",
+        "label": "GPT-6.1 Terra Low Thinking Fast",
+        "description": "1000K ctx · gpt-6-1-terra"
+      },
+      {
+        "model": "gpt-6-1-terra-max[1m]",
+        "label": "GPT-6.1 Terra Max Thinking",
+        "description": "1000K ctx · gpt-6-1-terra"
+      },
+      {
+        "model": "gpt-6-1-terra-max-priority[1m]",
+        "label": "GPT-6.1 Terra Max Thinking Fast",
+        "description": "1000K ctx · gpt-6-1-terra"
+      },
+      {
+        "model": "gpt-6-1-terra-medium[1m]",
+        "label": "GPT-6.1 Terra Medium Thinking",
+        "description": "1000K ctx · gpt-6-1-terra"
+      },
+      {
+        "model": "gpt-6-1-terra-medium-priority[1m]",
+        "label": "GPT-6.1 Terra Medium Thinking Fast",
+        "description": "1000K ctx · gpt-6-1-terra"
+      },
+      {
+        "model": "gpt-6-1-terra-xhigh[1m]",
+        "label": "GPT-6.1 Terra XHigh Thinking",
+        "description": "1000K ctx · gpt-6-1-terra"
+      },
+      {
+        "model": "gpt-6-1-terra-xhigh-priority[1m]",
+        "label": "GPT-6.1 Terra XHigh Thinking Fast",
+        "description": "1000K ctx · gpt-6-1-terra"
+      },
+      {
+        "model": "gpt-6-2-astra-high[1m]",
+        "label": "GPT-6.2 Astra High Thinking",
+        "description": "1050K ctx · gpt-6-2-astra"
+      },
+      {
+        "model": "gpt-6-2-astra-high-priority[1m]",
+        "label": "GPT-6.2 Astra High Thinking Fast",
+        "description": "1050K ctx · gpt-6-2-astra"
+      },
+      {
+        "model": "gpt-6-2-astra-low[1m]",
+        "label": "GPT-6.2 Astra Low Thinking",
+        "description": "1050K ctx · gpt-6-2-astra"
+      },
+      {
+        "model": "gpt-6-2-astra-low-priority[1m]",
+        "label": "GPT-6.2 Astra Low Thinking Fast",
+        "description": "1050K ctx · gpt-6-2-astra"
+      },
+      {
+        "model": "gpt-6-2-astra-max[1m]",
+        "label": "GPT-6.2 Astra Max Thinking",
+        "description": "1050K ctx · gpt-6-2-astra"
+      },
+      {
+        "model": "gpt-6-2-astra-max-priority[1m]",
+        "label": "GPT-6.2 Astra Max Thinking Fast",
+        "description": "1050K ctx · gpt-6-2-astra"
+      },
+      {
+        "model": "gpt-6-2-astra-medium[1m]",
+        "label": "GPT-6.2 Astra Medium Thinking",
+        "description": "1050K ctx · gpt-6-2-astra"
+      },
+      {
+        "model": "gpt-6-2-astra-medium-priority[1m]",
+        "label": "GPT-6.2 Astra Medium Thinking Fast",
+        "description": "1050K ctx · gpt-6-2-astra"
+      },
+      {
+        "model": "gpt-6-2-astra-xhigh[1m]",
+        "label": "GPT-6.2 Astra XHigh Thinking",
+        "description": "1050K ctx · gpt-6-2-astra"
+      },
+      {
+        "model": "gpt-6-2-astra-xhigh-priority[1m]",
+        "label": "GPT-6.2 Astra XHigh Thinking Fast",
+        "description": "1050K ctx · gpt-6-2-astra"
+      },
+      {
+        "model": "gpt-6-2-sol-high[1m]",
+        "label": "GPT-6.2 Sol High Thinking",
+        "description": "1050K ctx · gpt-6-2-sol"
+      },
+      {
+        "model": "gpt-6-2-sol-high-priority[1m]",
+        "label": "GPT-6.2 Sol High Thinking Fast",
+        "description": "1050K ctx · gpt-6-2-sol"
+      },
+      {
+        "model": "gpt-6-2-sol-low[1m]",
+        "label": "GPT-6.2 Sol Low Thinking",
+        "description": "1050K ctx · gpt-6-2-sol"
+      },
+      {
+        "model": "gpt-6-2-sol-low-priority[1m]",
+        "label": "GPT-6.2 Sol Low Thinking Fast",
+        "description": "1050K ctx · gpt-6-2-sol"
+      },
+      {
+        "model": "gpt-6-2-sol-max[1m]",
+        "label": "GPT-6.2 Sol Max Thinking",
+        "description": "1050K ctx · gpt-6-2-sol"
+      },
+      {
+        "model": "gpt-6-2-sol-max-priority[1m]",
+        "label": "GPT-6.2 Sol Max Thinking Fast",
+        "description": "1050K ctx · gpt-6-2-sol"
+      },
+      {
+        "model": "gpt-6-2-sol-medium[1m]",
+        "label": "GPT-6.2 Sol Medium Thinking",
+        "description": "1050K ctx · gpt-6-2-sol"
+      },
+      {
+        "model": "gpt-6-2-sol-medium-priority[1m]",
+        "label": "GPT-6.2 Sol Medium Thinking Fast",
+        "description": "1050K ctx · gpt-6-2-sol"
+      },
+      {
+        "model": "gpt-6-2-sol-xhigh[1m]",
+        "label": "GPT-6.2 Sol XHigh Thinking",
+        "description": "1050K ctx · gpt-6-2-sol"
+      },
+      {
+        "model": "gpt-6-2-sol-xhigh-priority[1m]",
+        "label": "GPT-6.2 Sol XHigh Thinking Fast",
+        "description": "1050K ctx · gpt-6-2-sol"
+      },
+      {
         "model": "gpt-6-astra-high[1m]",
         "label": "GPT-6 Astra High Thinking",
         "description": "1000K ctx · gpt-6-astra"
@@ -1751,19 +1309,124 @@
         "description": "1000K ctx · gpt-6-astra"
       },
       {
-        "model": "grok-4-5-high",
-        "label": "Grok 4.5 High",
-        "description": "500K ctx · grok-4.5"
+        "model": "gpt-6-luna-high[1m]",
+        "label": "GPT-6 Luna High Thinking",
+        "description": "1000K ctx · gpt-6-luna"
       },
       {
-        "model": "grok-4-5-low",
-        "label": "Grok 4.5 Low",
-        "description": "500K ctx · grok-4.5"
+        "model": "gpt-6-luna-high-priority[1m]",
+        "label": "GPT-6 Luna High Thinking Fast",
+        "description": "1000K ctx · gpt-6-luna"
       },
       {
-        "model": "grok-4-5-medium",
-        "label": "Grok 4.5 Medium",
-        "description": "500K ctx · grok-4.5"
+        "model": "gpt-6-luna-low[1m]",
+        "label": "GPT-6 Luna Low Thinking",
+        "description": "1000K ctx · gpt-6-luna"
+      },
+      {
+        "model": "gpt-6-luna-low-priority[1m]",
+        "label": "GPT-6 Luna Low Thinking Fast",
+        "description": "1000K ctx · gpt-6-luna"
+      },
+      {
+        "model": "gpt-6-luna-max[1m]",
+        "label": "GPT-6 Luna Max Thinking",
+        "description": "1000K ctx · gpt-6-luna"
+      },
+      {
+        "model": "gpt-6-luna-max-priority[1m]",
+        "label": "GPT-6 Luna Max Thinking Fast",
+        "description": "1000K ctx · gpt-6-luna"
+      },
+      {
+        "model": "gpt-6-luna-medium[1m]",
+        "label": "GPT-6 Luna Medium Thinking",
+        "description": "1000K ctx · gpt-6-luna"
+      },
+      {
+        "model": "gpt-6-luna-medium-priority[1m]",
+        "label": "GPT-6 Luna Medium Thinking Fast",
+        "description": "1000K ctx · gpt-6-luna"
+      },
+      {
+        "model": "gpt-6-luna-none[1m]",
+        "label": "GPT-6 Luna No Thinking",
+        "description": "1000K ctx · gpt-6-luna"
+      },
+      {
+        "model": "gpt-6-luna-none-priority[1m]",
+        "label": "GPT-6 Luna No Thinking Fast",
+        "description": "1000K ctx · gpt-6-luna"
+      },
+      {
+        "model": "gpt-6-luna-xhigh[1m]",
+        "label": "GPT-6 Luna XHigh Thinking",
+        "description": "1000K ctx · gpt-6-luna"
+      },
+      {
+        "model": "gpt-6-luna-xhigh-priority[1m]",
+        "label": "GPT-6 Luna XHigh Thinking Fast",
+        "description": "1000K ctx · gpt-6-luna"
+      },
+      {
+        "model": "gpt-6-sol-high[1m]",
+        "label": "GPT-6 Sol High Thinking",
+        "description": "1000K ctx · gpt-6-sol"
+      },
+      {
+        "model": "gpt-6-sol-high-priority[1m]",
+        "label": "GPT-6 Sol High Thinking Fast",
+        "description": "1000K ctx · gpt-6-sol"
+      },
+      {
+        "model": "gpt-6-sol-low[1m]",
+        "label": "GPT-6 Sol Low Thinking",
+        "description": "1000K ctx · gpt-6-sol"
+      },
+      {
+        "model": "gpt-6-sol-low-priority[1m]",
+        "label": "GPT-6 Sol Low Thinking Fast",
+        "description": "1000K ctx · gpt-6-sol"
+      },
+      {
+        "model": "gpt-6-sol-max[1m]",
+        "label": "GPT-6 Sol Max Thinking",
+        "description": "1000K ctx · gpt-6-sol"
+      },
+      {
+        "model": "gpt-6-sol-max-priority[1m]",
+        "label": "GPT-6 Sol Max Thinking Fast",
+        "description": "1000K ctx · gpt-6-sol"
+      },
+      {
+        "model": "gpt-6-sol-medium[1m]",
+        "label": "GPT-6 Sol Medium Thinking",
+        "description": "1000K ctx · gpt-6-sol"
+      },
+      {
+        "model": "gpt-6-sol-medium-priority[1m]",
+        "label": "GPT-6 Sol Medium Thinking Fast",
+        "description": "1000K ctx · gpt-6-sol"
+      },
+      {
+        "model": "gpt-6-sol-none[1m]",
+        "label": "GPT-6 Sol No Thinking",
+        "description": "1000K ctx · gpt-6-sol"
+      },
+      {
+        "model": "gpt-6-sol-none-priority[1m]",
+        "label": "GPT-6 Sol No Thinking Fast",
+        "description": "1000K ctx · gpt-6-sol"
+      },
+      {
+        "model": "gpt-6-sol-xhigh[1m]",
+        "label": "GPT-6 Sol XHigh Thinking",
+        "description": "1000K ctx · gpt-6-sol"
+      },
+      {
+        "model": "gpt-6-sol-xhigh-priority[1m]",
+        "label": "GPT-6 Sol XHigh Thinking Fast",
+        "description": "1000K ctx · gpt-6-sol"
       },
       {
         "model": "grok-4-6-high",
@@ -1786,34 +1449,24 @@
         "description": "500K ctx · grok-4-6"
       },
       {
-        "model": "inkling-high[1m]",
-        "label": "Inkling High",
-        "description": "1049K ctx · inkling"
+        "model": "grok-4-7-high",
+        "label": "Grok 4.7 High",
+        "description": "500K ctx · grok-4-7"
       },
       {
-        "model": "inkling-low[1m]",
-        "label": "Inkling Low",
-        "description": "1049K ctx · inkling"
+        "model": "grok-4-7-low",
+        "label": "Grok 4.7 Low",
+        "description": "500K ctx · grok-4-7"
       },
       {
-        "model": "inkling-max[1m]",
-        "label": "Inkling Max",
-        "description": "1049K ctx · inkling"
+        "model": "grok-4-7-medium",
+        "label": "Grok 4.7 Medium",
+        "description": "500K ctx · grok-4-7"
       },
       {
-        "model": "inkling-medium[1m]",
-        "label": "Inkling Medium",
-        "description": "1049K ctx · inkling"
-      },
-      {
-        "model": "inkling-none[1m]",
-        "label": "Inkling None",
-        "description": "1049K ctx · inkling"
-      },
-      {
-        "model": "inkling-xhigh[1m]",
-        "label": "Inkling X-High",
-        "description": "1049K ctx · inkling"
+        "model": "grok-4-7-xhigh",
+        "label": "Grok 4.7 XHigh",
+        "description": "500K ctx · grok-4-7"
       },
       {
         "model": "kimi-k2-6",
@@ -1824,6 +1477,26 @@
         "model": "kimi-k2-7",
         "label": "Kimi K2.7",
         "description": "262K ctx · kimi-k2.7"
+      },
+      {
+        "model": "kimi-k3-1-pro-high[1m]",
+        "label": "Kimi K3.1 Pro High",
+        "description": "1049K ctx · kimi-k3-1-pro"
+      },
+      {
+        "model": "kimi-k3-1-pro-low[1m]",
+        "label": "Kimi K3.1 Pro Low",
+        "description": "1049K ctx · kimi-k3-1-pro"
+      },
+      {
+        "model": "kimi-k3-1-pro-max[1m]",
+        "label": "Kimi K3.1 Pro Max",
+        "description": "1049K ctx · kimi-k3-1-pro"
+      },
+      {
+        "model": "kimi-k3-1-pro-medium[1m]",
+        "label": "Kimi K3.1 Pro Medium",
+        "description": "1049K ctx · kimi-k3-1-pro"
       },
       {
         "model": "kimi-k3-high[1m]",
@@ -1841,110 +1514,59 @@
         "description": "1049K ctx · kimi-k3"
       },
       {
-        "model": "memory-migration-default",
-        "label": "Memory Migration Default",
-        "description": "0K ctx",
-        "behavesAs": "claude-opus-4-6"
+        "model": "muse-wonder-1-0-high[1m]",
+        "label": "Muse Wonder High",
+        "description": "1049K ctx · muse-wonder-1-0"
       },
       {
-        "model": "MODEL_CHAT_GPT_4_1_2025_04_14[1m]",
-        "label": "GPT-4.1",
-        "description": "1048K ctx"
+        "model": "muse-wonder-1-0-low[1m]",
+        "label": "Muse Wonder Low",
+        "description": "1049K ctx · muse-wonder-1-0"
       },
       {
-        "model": "MODEL_CLAUDE_4_5_OPUS",
-        "label": "Claude Opus 4.5",
-        "description": "200K ctx · claude-opus-4.5",
-        "behavesAs": "claude-opus-4-6"
+        "model": "muse-wonder-1-0-max[1m]",
+        "label": "Muse Wonder Max",
+        "description": "1049K ctx · muse-wonder-1-0"
       },
       {
-        "model": "MODEL_CLAUDE_4_5_OPUS_THINKING",
-        "label": "Claude Opus 4.5 Thinking",
-        "description": "200K ctx · claude-opus-4.5",
-        "behavesAs": "claude-opus-4-6"
+        "model": "muse-wonder-1-0-medium[1m]",
+        "label": "Muse Wonder Medium",
+        "description": "1049K ctx · muse-wonder-1-0"
       },
       {
-        "model": "MODEL_GOOGLE_GEMINI_3_0_FLASH_HIGH[1m]",
-        "label": "Gemini 3 Flash High",
-        "description": "1049K ctx · gemini-3.0-flash"
+        "model": "muse-wonder-1-0-minimal[1m]",
+        "label": "Muse Wonder Minimal",
+        "description": "1049K ctx · muse-wonder-1-0"
       },
       {
-        "model": "MODEL_GOOGLE_GEMINI_3_0_FLASH_LOW[1m]",
-        "label": "Gemini 3 Flash Low",
-        "description": "1049K ctx · gemini-3.0-flash"
+        "model": "muse-wonder-1-0-xhigh[1m]",
+        "label": "Muse Wonder XHigh",
+        "description": "1049K ctx · muse-wonder-1-0"
       },
       {
-        "model": "MODEL_GOOGLE_GEMINI_3_0_FLASH_MEDIUM[1m]",
-        "label": "Gemini 3 Flash Medium",
-        "description": "1049K ctx · gemini-3.0-flash"
+        "model": "nemotron-3-5-lightning-high[1m]",
+        "label": "Nemotron 3.5 Lightning High",
+        "description": "1049K ctx · nemotron-3-5-lightning"
       },
       {
-        "model": "MODEL_GOOGLE_GEMINI_3_0_FLASH_MINIMAL[1m]",
-        "label": "Gemini 3 Flash Minimal",
-        "description": "1049K ctx · gemini-3.0-flash"
+        "model": "nemotron-3-5-lightning-none[1m]",
+        "label": "Nemotron 3.5 Lightning None",
+        "description": "1049K ctx · nemotron-3-5-lightning"
       },
       {
-        "model": "MODEL_GPT_5_2_HIGH",
-        "label": "GPT-5.2 High Thinking",
-        "description": "384K ctx · gpt-5.2"
+        "model": "nemotron-3-5-super-high[1m]",
+        "label": "Nemotron 3.5 Super High",
+        "description": "1049K ctx · nemotron-3-5-super"
       },
       {
-        "model": "MODEL_GPT_5_2_LOW",
-        "label": "GPT-5.2 Low Thinking",
-        "description": "384K ctx · gpt-5.2"
+        "model": "nemotron-3-5-super-medium[1m]",
+        "label": "Nemotron 3.5 Super Medium",
+        "description": "1049K ctx · nemotron-3-5-super"
       },
       {
-        "model": "MODEL_GPT_5_2_MEDIUM",
-        "label": "GPT-5.2 Medium Thinking",
-        "description": "384K ctx · gpt-5.2"
-      },
-      {
-        "model": "MODEL_GPT_5_2_NONE",
-        "label": "GPT-5.2 No Thinking",
-        "description": "384K ctx · gpt-5.2"
-      },
-      {
-        "model": "MODEL_GPT_5_2_XHIGH",
-        "label": "GPT-5.2 XHigh Thinking",
-        "description": "384K ctx · gpt-5.2"
-      },
-      {
-        "model": "MODEL_PRIVATE_11",
-        "label": "Claude Haiku 4.5",
-        "description": "200K ctx",
-        "behavesAs": "claude-opus-4-6"
-      },
-      {
-        "model": "MODEL_PRIVATE_12",
-        "label": "GPT-5.1 No Thinking",
-        "description": "272K ctx · gpt-5.1"
-      },
-      {
-        "model": "MODEL_PRIVATE_13",
-        "label": "GPT-5.1 Low Thinking",
-        "description": "272K ctx · gpt-5.1"
-      },
-      {
-        "model": "MODEL_PRIVATE_14",
-        "label": "GPT-5.1 Medium Thinking",
-        "description": "272K ctx · gpt-5.1"
-      },
-      {
-        "model": "MODEL_PRIVATE_15",
-        "label": "GPT-5.1 High Thinking",
-        "description": "272K ctx · gpt-5.1"
-      },
-      {
-        "model": "MODEL_PRIVATE_2",
-        "label": "Claude Sonnet 4.5",
-        "description": "200K ctx · claude-sonnet-4.5",
-        "behavesAs": "claude-opus-4-6"
-      },
-      {
-        "model": "MODEL_PRIVATE_3",
-        "label": "Claude Sonnet 4.5 Thinking",
-        "description": "200K ctx · claude-sonnet-4.5",
-        "behavesAs": "claude-opus-4-6"
+        "model": "nemotron-3-5-super-none[1m]",
+        "label": "Nemotron 3.5 Super None",
+        "description": "1049K ctx · nemotron-3-5-super"
       },
       {
         "model": "nemotron-3-ultra-high[1m]",
@@ -1962,26 +1584,9 @@
         "description": "1000K ctx · nemotron-3-ultra"
       },
       {
-        "model": "opus-4-7-review[1m]",
-        "label": "Opus 4.7 Review",
-        "description": "1000K ctx"
-      },
-      {
-        "model": "subagent-default",
-        "label": "Subagent Default",
-        "description": "0K ctx",
-        "behavesAs": "claude-opus-4-6"
-      },
-      {
         "model": "swe-1-6",
         "label": "SWE-1.6",
         "description": "200K ctx · swe-1.6",
-        "behavesAs": "claude-opus-4-6"
-      },
-      {
-        "model": "swe-1-6-fast",
-        "label": "SWE-1.6 Fast",
-        "description": "200K ctx · swe-1.6-fast",
         "behavesAs": "claude-opus-4-6"
       },
       {
@@ -1990,25 +1595,9 @@
         "description": "262K ctx · swe-1.7"
       },
       {
-        "model": "swe-1-7-lightning",
-        "label": "SWE-1.7 Lightning Max",
-        "description": "203K ctx · swe-1.7-lightning"
-      },
-      {
-        "model": "swe-1-7-lightning-medium",
-        "label": "SWE-1.7 Lightning Medium",
-        "description": "203K ctx · swe-1.7-lightning"
-      },
-      {
         "model": "swe-1-7-medium",
         "label": "SWE-1.7 Medium",
         "description": "262K ctx · swe-1.7"
-      },
-      {
-        "model": "swe-check",
-        "label": "SWE-check",
-        "description": "200K ctx",
-        "behavesAs": "claude-opus-4-6"
       }
     ],
     "replaceBuiltInOptions": false

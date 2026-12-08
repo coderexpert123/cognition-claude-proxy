@@ -10,13 +10,13 @@
 #
 # RISK NOTE: this proxy uses your local Devin CLI credentials
 # (windsurf_api_key from ~/.local/share/devin/credentials.toml) to call the
-# Devin CLI's inference backend. SWE-2 is free during the current promo.
+# Devin CLI's inference backend. SWE-2.x models are free at the time of writing (verified 2026-12-08).
 #
 # USAGE:
-#   dclaude            -> DeepSeek/GLM/SWE-2 waterfall (default)
+#   dclaude            -> DeepSeek/GLM/SWE-2.1 waterfall (default)
 #   dclaude --free     -> free models only; identical to --swe2 since GLM
 #                         left the free plan (2026-09-18)
-#   dclaude --swe2     -> all-SWE-2 (every tier swe-2-max)
+#   dclaude --swe2     -> all-SWE-2.1 (every tier swe-2-1-max)
 #   dclaude -p "..."   -> args pass through to claude
 
 set -euo pipefail
@@ -85,7 +85,7 @@ export API_TIMEOUT_MS=3000000
 export DCLAUDE_SESSION=1
 
 # Harness-native model catalog + per-model context windows via --settings.
-# claude-settings.json is generated from src/models.json (run scripts/gen-settings.js
+# claude-settings.json is generated from src/models.json (run npm run update-models
 # after `devin models list` changes). Context handling:
 #   1M models  -> "[1m]" suffix on row model (stripped before upstream; beats env)
 #   200K models-> behavesAs "claude-opus-4-6" (catalog 200K; beats env)
@@ -97,24 +97,24 @@ SETTINGS_FILE="${CCP_PROXY_DIR}/claude-settings.json"
 # Model waterfall. Tiers map to Claude Code's fable/opus/sonnet/haiku aliases.
 #   fable  = planner subagent only (architecture-level planning)
 #   opus   = main thread (orchestrate, integrate, land) + deep-planner subagent
-#   sonnet = builder AND verifier subagents (separate dispatches; SWE-2 always at -max)
+#   sonnet = builder AND verifier subagents (separate dispatches; SWE always at -max)
 #   haiku  = background (light tasks)
 # --free/--swe2 (identical since GLM left the free plan 2026-09-18):
-# all-SWE-2, the only models still on the free tier. All tiers 262K via
+# all-SWE-2.1, the current free SWE generation. All tiers 262K via
 # CLAUDE_CODE_MAX_CONTEXT_TOKENS -- planner loses the 1M window (no 1M
-# SWE-2 variant exists).
+# SWE variant exists).
 if [ "$SWE2_MODE" = "1" ]; then
-  export ANTHROPIC_DEFAULT_FABLE_MODEL=swe-2-max
-  export ANTHROPIC_DEFAULT_OPUS_MODEL=swe-2-max
-  export ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-max
-  export ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-max
-  WATERFALL_NAME="All SWE-2-Max (every tier swe-2-max)"
+  export ANTHROPIC_DEFAULT_FABLE_MODEL=swe-2-1-max
+  export ANTHROPIC_DEFAULT_OPUS_MODEL=swe-2-1-max
+  export ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-1-max
+  export ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-1-max
+  WATERFALL_NAME="All SWE-2.1-Max (every tier swe-2-1-max)"
 else
-  export ANTHROPIC_DEFAULT_FABLE_MODEL='deepseek-v4-1-flash-max[1m]'
-  export ANTHROPIC_DEFAULT_OPUS_MODEL=glm-5-2
-  export ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-max
-  export ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-max
-  WATERFALL_NAME="planner DeepSeek-V4.1-Flash-Max / main GLM-5.2 / exec+verify+bg SWE-2-Max"
+  export ANTHROPIC_DEFAULT_FABLE_MODEL='deepseek-v4-1-flash-1017-max[1m]'
+  export ANTHROPIC_DEFAULT_OPUS_MODEL='glm-5-3-high[1m]'
+  export ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-1-max
+  export ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-1-max
+  WATERFALL_NAME="planner DeepSeek-V4.1-Flash-Max / main GLM-5.3-High / exec+verify+bg SWE-2.1-Max"
 fi
 export ANTHROPIC_MODEL=opus
 
@@ -141,8 +141,54 @@ echo "Built-in WebSearch is disabled -- it's Anthropic's server-side tool and"
 echo "doesn't work through a local proxy."
 echo
 
-# macOS ships bash 3.2, where `"${PASSED_ARGS[@]}"` on an empty array trips
-# `set -u` ("PASSED_ARGS[@]: unbound variable"). The +alternate form expands to
+# Model remapping (2026-10-24): callers like implicit-eval's core/cc.py pass an
+# explicit `--model claude-<tier>-<version>` (e.g. claude-haiku-4-5-20251001,
+# claude-sonnet-4-6). The proxy forwards the model name verbatim to Devin's
+# backend, which 403s on real Anthropic model names ("model no longer available
+# for your account"). Remap any `claude-<tier>-*` to the tier's configured model
+# above (ANTHROPIC_DEFAULT_*_MODEL), so the explicit --model still selects the
+# right TIER but lands on a model the proxy actually serves. Without this the
+# haiku-tier cc callers (news preflight, takeout URL extraction, transcript
+# cleanup fallback) 403 on the dclaude rail; sonnet/opus happened to work only
+# because the proxy's catalog happened to alias those families. Handles both
+# `--model X` (two args) and `--model=X` (one arg) forms.
+_dclaude_remap_model () {
+  local m="$1"
+  case "$m" in
+    claude-haiku-*)   printf '%s' "$ANTHROPIC_DEFAULT_HAIKU_MODEL" ;;
+    claude-sonnet-*)  printf '%s' "$ANTHROPIC_DEFAULT_SONNET_MODEL" ;;
+    claude-opus-*)    printf '%s' "$ANTHROPIC_DEFAULT_OPUS_MODEL" ;;
+    claude-fable-*)   printf '%s' "$ANTHROPIC_DEFAULT_FABLE_MODEL" ;;
+    *)                printf '%s' "$m" ;;  # non-claude model name: pass through
+  esac
+}
+REMAPPED_ARGS=()
+_i=0
+while [ "$_i" -lt "${#PASSED_ARGS[@]}" ]; do
+  arg="${PASSED_ARGS[$_i]}"
+  case "$arg" in
+    --model)
+      # Two-arg form: --model <value>
+      _i=$((_i + 1))
+      if [ "$_i" -lt "${#PASSED_ARGS[@]}" ]; then
+        REMAPPED_ARGS+=("--model" "$(_dclaude_remap_model "${PASSED_ARGS[$_i]}")")
+      else
+        REMAPPED_ARGS+=("--model")  # trailing --model with no value: pass through
+      fi
+      ;;
+    --model=*)
+      # One-arg form: --model=<value>
+      REMAPPED_ARGS+=("--model=$(_dclaude_remap_model "${arg#--model=}")")
+      ;;
+    *)
+      REMAPPED_ARGS+=("$arg")
+      ;;
+  esac
+  _i=$((_i + 1))
+done
+
+# macOS ships bash 3.2, where `"${REMAPPED_ARGS[@]}"` on an empty array trips
+# `set -u` ("REMAPPED_ARGS[@]: unbound variable"). The +alternate form expands to
 # nothing when the array is empty and is safe on every bash.
 exec claude --settings "$SETTINGS_FILE" --disallowedTools WebSearch \
-  ${PASSED_ARGS[@]+"${PASSED_ARGS[@]}"}
+  ${REMAPPED_ARGS[@]+"${REMAPPED_ARGS[@]}"}
