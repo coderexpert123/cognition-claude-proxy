@@ -84,19 +84,19 @@ REM all-SWE-2.1, the current free SWE generation. All tiers 262K via
 REM CLAUDE_CODE_MAX_CONTEXT_TOKENS — planner loses the 1M window (no 1M
 REM SWE variant exists).
 if "%SWE2_MODE%"=="1" (
-    set "ANTHROPIC_DEFAULT_FABLE_MODEL=swe-2-1-max"
-    set "ANTHROPIC_DEFAULT_OPUS_MODEL=swe-2-1-max"
-    set "ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-1-max"
-    set "ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-1-max"
+    if not defined ANTHROPIC_DEFAULT_FABLE_MODEL set "ANTHROPIC_DEFAULT_FABLE_MODEL=swe-2-1-max"
+    if not defined ANTHROPIC_DEFAULT_OPUS_MODEL set "ANTHROPIC_DEFAULT_OPUS_MODEL=swe-2-1-max"
+    if not defined ANTHROPIC_DEFAULT_SONNET_MODEL set "ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-1-max"
+    if not defined ANTHROPIC_DEFAULT_HAIKU_MODEL set "ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-1-max"
     set "WATERFALL_NAME=All SWE-2.1-Max (every tier swe-2-1-max)"
 ) else (
-    set "ANTHROPIC_DEFAULT_FABLE_MODEL=deepseek-v4-1-flash-1017-max[1m]"
-    set "ANTHROPIC_DEFAULT_OPUS_MODEL=glm-5-3-high[1m]"
-    set "ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-1-max"
-    set "ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-1-max"
+    if not defined ANTHROPIC_DEFAULT_FABLE_MODEL set "ANTHROPIC_DEFAULT_FABLE_MODEL=deepseek-v4-1-flash-1017-max[1m]"
+    if not defined ANTHROPIC_DEFAULT_OPUS_MODEL set "ANTHROPIC_DEFAULT_OPUS_MODEL=glm-5-3-high[1m]"
+    if not defined ANTHROPIC_DEFAULT_SONNET_MODEL set "ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-1-max"
+    if not defined ANTHROPIC_DEFAULT_HAIKU_MODEL set "ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-1-max"
     set "WATERFALL_NAME=planner DeepSeek-V4.1-Flash-Max / main GLM-5.3-High / exec+verify+bg SWE-2.1-Max"
 )
-set "ANTHROPIC_MODEL=opus"
+if not defined ANTHROPIC_MODEL set "ANTHROPIC_MODEL=opus"
 
 echo.
 echo [Devin CLI models via Connect-RPC]

@@ -104,19 +104,19 @@ SETTINGS_FILE="${CCP_PROXY_DIR}/claude-settings.json"
 # CLAUDE_CODE_MAX_CONTEXT_TOKENS -- planner loses the 1M window (no 1M
 # SWE variant exists).
 if [ "$SWE2_MODE" = "1" ]; then
-  export ANTHROPIC_DEFAULT_FABLE_MODEL=swe-2-1-max
-  export ANTHROPIC_DEFAULT_OPUS_MODEL=swe-2-1-max
-  export ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-1-max
-  export ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-1-max
+  : "${ANTHROPIC_DEFAULT_FABLE_MODEL:=swe-2-1-max}"; export ANTHROPIC_DEFAULT_FABLE_MODEL
+  : "${ANTHROPIC_DEFAULT_OPUS_MODEL:=swe-2-1-max}"; export ANTHROPIC_DEFAULT_OPUS_MODEL
+  : "${ANTHROPIC_DEFAULT_SONNET_MODEL:=swe-2-1-max}"; export ANTHROPIC_DEFAULT_SONNET_MODEL
+  : "${ANTHROPIC_DEFAULT_HAIKU_MODEL:=swe-2-1-max}"; export ANTHROPIC_DEFAULT_HAIKU_MODEL
   WATERFALL_NAME="All SWE-2.1-Max (every tier swe-2-1-max)"
 else
-  export ANTHROPIC_DEFAULT_FABLE_MODEL='deepseek-v4-1-flash-1017-max[1m]'
-  export ANTHROPIC_DEFAULT_OPUS_MODEL='glm-5-3-high[1m]'
-  export ANTHROPIC_DEFAULT_SONNET_MODEL=swe-2-1-max
-  export ANTHROPIC_DEFAULT_HAIKU_MODEL=swe-2-1-max
+  : "${ANTHROPIC_DEFAULT_FABLE_MODEL:=deepseek-v4-1-flash-1017-max[1m]}"; export ANTHROPIC_DEFAULT_FABLE_MODEL
+  : "${ANTHROPIC_DEFAULT_OPUS_MODEL:=glm-5-3-high[1m]}"; export ANTHROPIC_DEFAULT_OPUS_MODEL
+  : "${ANTHROPIC_DEFAULT_SONNET_MODEL:=swe-2-1-max}"; export ANTHROPIC_DEFAULT_SONNET_MODEL
+  : "${ANTHROPIC_DEFAULT_HAIKU_MODEL:=swe-2-1-max}"; export ANTHROPIC_DEFAULT_HAIKU_MODEL
   WATERFALL_NAME="planner DeepSeek-V4.1-Flash-Max / main GLM-5.3-High / exec+verify+bg SWE-2.1-Max"
 fi
-export ANTHROPIC_MODEL=opus
+: "${ANTHROPIC_MODEL:=opus}"; export ANTHROPIC_MODEL
 
 echo
 echo "[Devin CLI models via Connect-RPC]"

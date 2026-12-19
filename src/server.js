@@ -24,8 +24,8 @@ function apiKey() {
   return API_KEY;
 }
 
-function anthropicError(res, status, type, message) {
-  res.writeHead(status, { "content-type": "application/json" });
+function anthropicError(res, status, type, message, headers = {}) {
+  res.writeHead(status, { "content-type": "application/json", ...headers });
   res.end(JSON.stringify({ type: "error", error: { type, message } }));
 }
 
@@ -51,8 +51,24 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const HEADER_GRACE_MS = parseInt(process.env.CCP_HEADER_GRACE_MS || "60000", 10);
 const SSE_PING_MS = parseInt(process.env.CCP_SSE_PING_MS || "15000", 10);
 
+// Free-allowance / quota refusals ("Reached free model rate limit ... reset in
+// N minutes"). Retrying cannot help, and a 5xx makes Claude Code back off and
+// retry for minutes before failing, so callers (router fallbacks) hang.
+// Surface them at once as a 429 the client is told not to retry.
+function quotaExhausted(e) {
+  return e.code === "resource_exhausted" || /resource_exhausted|rate limit|quota/i.test(e.message || "");
+}
+
+function sendUpstreamError(res, e) {
+  const note = e.attempts > 1 ? ` (${e.attempts} upstream attempts)` : "";
+  if (quotaExhausted(e))
+    return anthropicError(res, 429, "rate_limit_error", e.message + note, { "x-should-retry": "false" });
+  anthropicError(res, finalStatus(e), "api_error", e.message + note);
+}
+
 function retryableUpstream(e) {
   if (e.name === "AbortError") return false;
+  if (quotaExhausted(e)) return false;
   if (["unauthenticated", "permission_denied", "failed_precondition"].includes(e.code)) return false;
   if (/prompt is too long/i.test(e.message)) return false;
   return true;
@@ -204,7 +220,7 @@ async function handleMessages(req, res) {
       if (res.destroyed) return; // client already gone — nothing to write to
       const note = e.attempts > 1 ? ` (${e.attempts} upstream attempts)` : "";
       if (!res.headersSent) {
-        anthropicError(res, finalStatus(e), "api_error", e.message + note);
+        sendUpstreamError(res, e);
       } else {
         // Stream already committed — deliver the failure as an SSE error
         // event (what the real API does) instead of a silent truncation.
@@ -234,10 +250,7 @@ async function handleMessages(req, res) {
       res.end(JSON.stringify(msg));
     } catch (e) {
       if (e.name !== "AbortError") console.error("[upstream error]", e.message);
-      if (!res.destroyed) {
-        const note = e.attempts > 1 ? ` (${e.attempts} upstream attempts)` : "";
-        anthropicError(res, finalStatus(e), "api_error", e.message + note);
-      }
+      if (!res.destroyed) sendUpstreamError(res, e);
     }
   }
 }
